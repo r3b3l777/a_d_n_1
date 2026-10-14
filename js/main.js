@@ -914,6 +914,129 @@
     openEvent(initialEv, {});
   }
 
+  /* ── Precios: paquetes contra servicios por separado ────────────────── */
+  var PRECIOS = window.PRECIOS || {};
+  var UNIDADES = { mes: 'al mes', proyecto: 'por proyecto', 'sesión': 'por sesión', evento: 'por evento', pieza: 'por pieza' };
+  function money(n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function slug(s) {
+    return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  /* Todas las cifras son más IVA y eso ya se dice arriba; no lo repetimos en cada fila */
+  function cleanNota(n) { return String(n || '').replace(/\s*Más IVA\.?\s*/g, ' ').trim(); }
+
+  function renderPackagePrices() {
+    var comp = Array.isArray(PRECIOS.comparativo) ? PRECIOS.comparativo : [];
+    comp.forEach(function (pk) {
+      var slot = $('[data-pk-compare="' + pk.paquete + '"]');
+      if (!slot) return;
+      var card = slot.closest('.pk');
+      var amount = $('.pk__amount', card);
+      if (amount && pk.precio) amount.textContent = money(pk.precio);
+      $$('#f-paquete option').forEach(function (o) {
+        if (o.textContent.indexOf('Paquete ' + pk.paquete + ' (') === 0) o.textContent = 'Paquete ' + pk.paquete + ' (' + money(pk.precio) + ' MXN al mes)';
+      });
+      if (pk.por_separado && pk.ahorro > 0) {
+        slot.innerHTML =
+          '<p class="pk__sep">Por separado <s><span class="sr-only">antes </span>' + money(pk.por_separado) + '</s> al mes</p>' +
+          '<p class="pk__save">Ahorras ' + money(pk.ahorro) + ' al mes</p>';
+      }
+
+      var dslot = $('[data-pk-detail="' + pk.paquete + '"]');
+      var items = Array.isArray(pk.incluye) ? pk.incluye : [];
+      if (!dslot || !items.length) return;
+      function row(it) {
+        var val = it.precio_separado == null ? (it.nota || 'No se vende por separado') : money(it.precio_separado);
+        /* "Nombre: detalle" → el detalle solo si es corto; la lista de arriba ya describe el paquete */
+        var parts = String(it.servicio).split(': ');
+        var extra = parts.length > 1 && parts[1].length <= 30 ? '<span class="pk__d-extra">' + esc(parts[1]) + '</span>' : '';
+        return '<li><span class="pk__d-name">' + esc(parts[0]) + extra + '</span><span class="pk__d-val">' + esc(val) + '</span></li>';
+      }
+      var monthly = items.filter(function (it) { return !it.pago_unico && it.precio_separado != null; });
+      var once = items.filter(function (it) { return it.pago_unico; });
+      var none = items.filter(function (it) { return !it.pago_unico && it.precio_separado == null; });
+      var html = '<details class="pk__detail"><summary>Ver desglose' + icon('i-arrow', 'pk__detail-ico') + '</summary><div class="pk__detail-body">';
+      html += '<p class="pk__d-head">Cada mes</p><ul class="pk__d-list">' + monthly.map(row).join('') + '</ul>';
+      html += '<p class="pk__d-total"><span>Por separado</span><span>' + money(pk.por_separado) + ' al mes</span></p>';
+      if (once.length) {
+        var onceSum = once.reduce(function (s, it) { return s + (it.precio_separado || 0); }, 0);
+        html += '<p class="pk__d-head">Pago único que ya va incluido</p><ul class="pk__d-list">' + once.map(row).join('') + '</ul>';
+        html += '<p class="pk__d-total"><span>Por separado</span><span>' + money(onceSum) + ' una sola vez</span></p>';
+      }
+      if (none.length) html += '<p class="pk__d-head">Además</p><ul class="pk__d-list">' + none.map(row).join('') + '</ul>';
+      html += '<p class="pk__d-note">Cifras en pesos mexicanos, más IVA.</p></div></details>';
+      dslot.innerHTML = html;
+    });
+
+    /* El cierre de la sección de servicios usa el paquete destacado */
+    var silver = comp.filter(function (pk) { return pk.paquete === 'Silver'; })[0];
+    var sub = $('[data-solo-cta-sub]');
+    if (silver && sub) {
+      sub.textContent = 'Todo lo que incluye Silver costaría ' + money(silver.por_separado) + ' al mes contratado por separado. En paquete pagas ' + money(silver.precio) + '.';
+    }
+  }
+
+  function renderSolo() {
+    var box = $('[data-solo]');
+    var list = Array.isArray(PRECIOS.servicios) ? PRECIOS.servicios.filter(function (s) { return s && s.servicio; }) : [];
+    if (!box || !list.length) return;
+    var cats = [];
+    var byCat = {};
+    list.forEach(function (s) {
+      var k = s.categoria || 'Otros';
+      if (!byCat[k]) { byCat[k] = []; cats.push(k); }
+      byCat[k].push(s);
+    });
+    box.innerHTML = cats.map(function (cat, ci) {
+      var id = 'solo-' + slug(cat);
+      var rows = byCat[cat].map(function (s) {
+        var nota = cleanNota(s.nota);
+        var unit = UNIDADES[s.unidad] || (s.unidad ? 'por ' + s.unidad : '');
+        var msg = 'Hola ADN Creativo, quiero cotizar el servicio "' + s.servicio + '" (' + cat + ').';
+        return '<li class="solo-row">' +
+          '<div class="solo-row__main">' +
+            '<h4 class="solo-row__name">' + esc(s.servicio) + '</h4>' +
+            '<p class="solo-row__desc">' + esc(s.descripcion) + '</p>' +
+            (nota ? '<p class="solo-row__nota">' + esc(nota) + '</p>' : '') +
+          '</div>' +
+          '<div class="solo-row__side">' +
+            '<p class="solo-row__price">' + (s.desde ? '<span class="solo-row__desde">desde</span> ' : '') +
+              '<span class="solo-row__amount">' + money(s.precio) + '</span> <span class="solo-row__unit">' + esc(unit) + '</span></p>' +
+            '<a class="solo-row__cta" href="' + esc(waLink(msg)) + '" target="_blank" rel="noopener">' + icon('i-wa') + 'Cotizar<span class="sr-only"> ' + esc(s.servicio) + ' por WhatsApp</span></a>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+      return '<details class="solo-cat reveal" id="' + id + '"' + (ci === 0 ? ' open data-first' : '') + '>' +
+        '<summary class="solo-cat__head"><h3 class="solo-cat__title">' + esc(cat) + '</h3>' +
+        '<span class="solo-cat__count">' + byCat[cat].length + (byCat[cat].length === 1 ? ' servicio' : ' servicios') + '</span>' +
+        '<span class="solo-cat__icon" aria-hidden="true"></span></summary>' +
+        '<ul class="solo-cat__rows">' + rows + '</ul></details>';
+    }).join('');
+    observeReveals(box);
+
+    /* En escritorio todo queda abierto en columnas; en celular es acordeón */
+    var desk = window.matchMedia('(min-width: 1024px)');
+    var cards = $$('.solo-cat', box);
+    function sync() {
+      cards.forEach(function (d) {
+        var sum = $('summary', d);
+        if (desk.matches) { d.open = true; sum.setAttribute('tabindex', '-1'); }
+        else { d.open = d.hasAttribute('data-first') || d.hasAttribute('data-user-open'); sum.removeAttribute('tabindex'); }
+      });
+    }
+    cards.forEach(function (d) {
+      $('summary', d).addEventListener('click', function (e) {
+        if (desk.matches) { e.preventDefault(); return; }
+        d.removeAttribute('data-first');
+        if (d.open) d.removeAttribute('data-user-open'); else d.setAttribute('data-user-open', '');
+      });
+    });
+    if (desk.addEventListener) desk.addEventListener('change', sync); else desk.addListener(sync);
+    sync();
+  }
+
+  renderPackagePrices();
+  renderSolo();
+
   /* ── Formulario → WhatsApp ──────────────────────────────────────────── */
   var form = $('[data-wa-form]');
   if (form) {

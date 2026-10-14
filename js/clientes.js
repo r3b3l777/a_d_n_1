@@ -72,7 +72,7 @@ window.CLIENTES = [
     ciudad: "Metepec",
     resumen: "Spa de medicina estética y bienestar en Plaza Árbol de la Vida.",
     reto: "Mostrar un menú amplio de tratamientos faciales y corporales con la calma y el cuidado que se vive dentro del spa.",
-    hicimos: "Construimos su identidad y una landing con el menú completo y reservas en línea. También llevamos la gestión de sus redes.",
+    hicimos: "Construimos su identidad y una landing con el menú completo y reservas en línea. Durante la colaboración también gestionamos sus redes.",
     servicios: ["Branding", "Landing page", "Social media", "Community management"],
     identidad: {
       colores: ["#A8A27D", "#F3F4EF", "#C8A96E", "#161412", "#E8D5A3"],

@@ -374,7 +374,8 @@
         <div class="section-head">
           <p class="eyebrow reveal"><svg aria-hidden="true"><use href="#ast"/></svg>Paquetes</p>
           <h2 class="display reveal" id="pk-title">Planes mensuales</h2>
-          <p class="section-head__lead reveal">Precios en pesos mexicanos al mes, con compromiso mínimo de 3 meses. Si necesitas algo distinto, lo armamos a la medida.</p>
+          <p class="section-head__lead reveal">Se pagan por mes, con compromiso mínimo de 3 meses. Si necesitas algo distinto, lo armamos a la medida.</p>
+          <p class="pk-iva reveal">Precios en pesos mexicanos, más IVA.</p>
         </div>
         <div class="pk-grid">
           <article class="pk reveal" aria-labelledby="pk-bronze">
@@ -382,6 +383,7 @@
               <h3 class="pk__name" id="pk-bronze">Bronze</h3>
               <p class="pk__for">Para empezar con orden</p>
               <p class="pk__price"><span class="pk__amount">$8,500</span> <span class="pk__per">MXN al mes</span></p>
+              <div class="pk__compare" data-pk-compare="Bronze"></div>
             </header>
             <ul class="pk__list">
               <li>2 publicaciones a la semana</li>
@@ -391,6 +393,7 @@
               <li>Community management básico</li>
               <li>Reporte mensual</li>
             </ul>
+            <div class="pk__detail-slot" data-pk-detail="Bronze"></div>
             <a class="btn btn--dark pk__cta" href="https://wa.me/527221234567?text=Hola%20ADN%20Creativo%2C%20me%20interesa%20el%20paquete%20Bronze." target="_blank" rel="noopener">Quiero Bronze</a>
           </article>
 
@@ -400,6 +403,7 @@
               <h3 class="pk__name" id="pk-silver">Silver</h3>
               <p class="pk__for">Contenido constante y publicidad</p>
               <p class="pk__price"><span class="pk__amount">$15,000</span> <span class="pk__per">MXN al mes</span></p>
+              <div class="pk__compare" data-pk-compare="Silver"></div>
             </header>
             <ul class="pk__list">
               <li>3 publicaciones a la semana (lunes, miércoles y viernes) en 3 redes</li>
@@ -411,6 +415,7 @@
               <li>Community management completo</li>
               <li>Reporte mensual</li>
             </ul>
+            <div class="pk__detail-slot" data-pk-detail="Silver"></div>
             <a class="btn btn--yellow pk__cta" href="https://wa.me/527221234567?text=Hola%20ADN%20Creativo%2C%20me%20interesa%20el%20paquete%20Silver." target="_blank" rel="noopener">Quiero Silver</a>
           </article>
 
@@ -419,6 +424,7 @@
               <h3 class="pk__name" id="pk-gold">Gold</h3>
               <p class="pk__for">Marca, contenido y web completos</p>
               <p class="pk__price"><span class="pk__amount">$25,000</span> <span class="pk__per">MXN al mes</span></p>
+              <div class="pk__compare" data-pk-compare="Gold"></div>
             </header>
             <ul class="pk__list">
               <li>5 publicaciones a la semana</li>
@@ -431,8 +437,31 @@
               <li>Estudio de mercado inicial</li>
               <li>Ejecutivo de cuenta dedicado</li>
             </ul>
+            <div class="pk__detail-slot" data-pk-detail="Gold"></div>
             <a class="btn btn--dark pk__cta" href="https://wa.me/527221234567?text=Hola%20ADN%20Creativo%2C%20me%20interesa%20el%20paquete%20Gold." target="_blank" rel="noopener">Quiero Gold</a>
           </article>
+        </div>
+        <p class="pk-foot reveal">El precio por separado sale de nuestra lista de servicios. El presupuesto de pauta en Meta y Google se paga aparte. <a href="#por-separado">¿Solo necesitas una parte? Ve los servicios por separado</a></p>
+      </div>
+    </section>
+
+    <!-- SERVICIOS POR SEPARADO -->
+    <section class="section solo" id="por-separado" aria-labelledby="solo-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow reveal"><svg aria-hidden="true"><use href="#ast"/></svg>Servicios por separado</p>
+          <h2 class="display reveal" id="solo-title">¿Solo necesitas una parte?</h2>
+          <p class="section-head__lead reveal">También puedes contratar cada servicio por su cuenta. Aquí están los precios, en pesos mexicanos y más IVA. Si ya sabes que vas a necesitar varios, un paquete te sale más barato por el mismo trabajo.</p>
+        </div>
+        <div class="solo__list" data-solo>
+          <p class="solo__fallback">Escríbenos por <a href="https://wa.me/527221234567?text=Hola%20ADN%20Creativo%2C%20quiero%20cotizar%20un%20servicio%20por%20separado." target="_blank" rel="noopener">WhatsApp</a> y te pasamos la lista de precios.</p>
+        </div>
+        <div class="solo__cta reveal" data-solo-cta>
+          <div class="solo__cta-text">
+            <p class="solo__cta-title">Con un paquete te sale más barato</p>
+            <p class="solo__cta-sub" data-solo-cta-sub>Los paquetes juntan varios de estos servicios por menos de lo que costarían por separado.</p>
+          </div>
+          <a class="btn btn--yellow" href="#paquetes">Ver paquetes<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -477,6 +506,7 @@
                 <option>Paquete Bronze ($8,500 MXN al mes)</option>
                 <option>Paquete Silver ($15,000 MXN al mes)</option>
                 <option>Paquete Gold ($25,000 MXN al mes)</option>
+                <option>Un servicio por separado</option>
                 <option>Branding</option>
                 <option>Sitio web o landing page</option>
                 <option>Producción de foto, video o drone</option>
@@ -556,6 +586,7 @@
     <div class="case-modal__body" data-ev-body></div>
   </dialog>
 
+  <script src="js/precios.js"></script>
   <script src="js/clientes.js"></script>
   <script src="js/eventos.js"></script>
   <script src="js/main.js"></script>
