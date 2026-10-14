@@ -471,6 +471,18 @@
       h += '</div><p class="sr-only" aria-live="polite" data-copy-status></p></section>';
     }
 
+    var evs = eventsFor(c.slug);
+    if (evs.length) {
+      h += '<section class="cs-section" aria-labelledby="cs-ev"><h3 id="cs-ev">' + ast() + 'Eventos</h3><ul class="cs-events">' +
+        evs.map(function (k) {
+          var e = eventos[k];
+          var meta = [e.tipo, fmtFecha(e.fecha)].filter(Boolean).join(' · ');
+          return '<li><a class="cs-event" href="#evento-' + esc(e.slug) + '" data-open-event="' + k + '" aria-haspopup="dialog">' +
+            (meta ? '<span class="cs-event__meta">' + esc(meta) + '</span>' : '') +
+            '<span class="cs-event__title">' + esc(e.titulo) + '</span>' + icon('i-arrow', 'cs-event__arrow') + '</a></li>';
+        }).join('') + '</ul></section>';
+    }
+
     if (gallery.length) {
       h += '<section class="cs-section" aria-labelledby="cs-gal"><h3 id="cs-gal">' + ast() + 'Galería</h3><div class="cs-gallery" data-gallery>' +
         gallery.map(function (f) {
@@ -603,16 +615,303 @@
     });
     window.addEventListener('popstate', function () {
       var i = slugFromHash();
-      if (i > -1) openCase(i, {});
-      else finishClose();
+      /* Al volver de un evento abierto desde el caso, el caso ya está en pantalla */
+      if (i > -1) { if (!(modal.open && i === current)) openCase(i, {}); }
+      else if (!/^#evento-/.test(location.hash)) finishClose();
+    });
+  }
+
+  /* ── Eventos ────────────────────────────────────────────────────────── */
+  /* Se arman con window.EVENTOS. Orden: fecha más reciente primero; sin fecha, al final. */
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  function fmtFecha(f) {
+    var m = String(f || '').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+    if (!m || +m[2] < 1 || +m[2] > 12) return '';
+    var mes = MESES[+m[2] - 1];
+    return m[3] ? (+m[3]) + ' de ' + mes + ' de ' + m[1] : mes.charAt(0).toUpperCase() + mes.slice(1) + ' de ' + m[1];
+  }
+  var eventos = (Array.isArray(window.EVENTOS) ? window.EVENTOS : [])
+    .filter(function (e) { return e && e.slug && e.titulo; })
+    .map(function (e, i) { e._i = i; e.fecha = fmtFecha(e.fecha) ? e.fecha : ''; return e; })
+    .sort(function (a, b) {
+      if (!a.fecha || !b.fecha) return (a.fecha ? -1 : b.fecha ? 1 : 0) || a._i - b._i;
+      return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : a._i - b._i;
+    });
+
+  function clientIdx(slug) {
+    for (var i = 0; i < clientes.length; i++) if (clientes[i].slug === slug) return i;
+    return -1;
+  }
+  function evClient(e) {
+    var i = clientIdx(e.cliente);
+    return i > -1 && themes[i] ? { c: clientes[i], t: themes[i], i: i } : { c: { nombre: '', slug: '' }, t: themeFor({}, 0), i: -1 };
+  }
+  /* Portada + fotos sin repetir; cada foto puede ser ruta o { src, alt } */
+  function evPhotos(e) {
+    var seen = {}, out = [];
+    [e.portada].concat(e.fotos || []).forEach(function (f) {
+      var src = typeof f === 'string' ? f : (f && f.src) || '';
+      if (!src || seen[src]) return;
+      seen[src] = true;
+      out.push({ src: src, alt: (f && f.alt) || '' });
+    });
+    return out;
+  }
+  function eventsFor(slug) {
+    var out = [];
+    eventos.forEach(function (e, k) {
+      if (e.cliente === slug || (e.aliados || []).indexOf(slug) > -1) out.push(k);
+    });
+    return out;
+  }
+  function fotosLabel(n) { return n + (n === 1 ? ' foto' : ' fotos'); }
+
+  var evGrid = $('[data-events]');
+
+  function evCardHTML(e, k) {
+    var x = evClient(e), t = x.t;
+    var ph = evPhotos(e);
+    var fecha = fmtFecha(e.fecha);
+    var bands = '<div class="ev__bands" aria-hidden="true">' + (t.colors.length ? t.colors : [t.body, t.acc]).map(function (h) { return '<span style="background:' + h + '"></span>'; }).join('') + '</div>';
+    var media = ph.length
+      ? '<img src="' + esc(ph[0].src) + '" alt="" loading="lazy" decoding="async" data-loading>'
+      : posterHTML(x.c, t);
+    return '<article class="ev reveal" data-slug="' + esc(e.slug) + '">' +
+      '<a class="ev__link" href="#evento-' + esc(e.slug) + '" data-event="' + k + '" aria-haspopup="dialog">' +
+        '<div class="ev__media" data-ev-media="' + k + '" style="--ev-bg:' + t.body + '">' + media +
+          (ph.length > 1 ? '<span class="ev__count">' + fotosLabel(ph.length) + '</span>' : '') +
+        '</div>' + bands +
+        '<div class="ev__body">' +
+          (e.tipo ? '<span class="ev__tipo">' + esc(e.tipo) + '</span>' : '') +
+          '<div class="ev__brand">' + logoTileHTML(x.c, t, 'ev__logo') +
+            (x.c.nombre ? '<p class="ev__client">' + esc(x.c.nombre) + '</p>' : '') + '</div>' +
+          '<h3 class="ev__title">' + esc(e.titulo) + '</h3>' +
+          ((fecha || e.lugar) ? '<p class="ev__meta">' + (fecha ? '<time datetime="' + esc(e.fecha) + '">' + fecha + '</time>' : '') + (fecha && e.lugar ? ' · ' : '') + esc(e.lugar || '') + '</p>' : '') +
+          (e.resumen ? '<p class="ev__summary">' + esc(e.resumen) + '</p>' : '') +
+          '<span class="case__cta ev__cta"><span>' + (ph.length ? 'Ver galería' : 'Ver evento') + '</span>' + ast() + '</span>' +
+        '</div>' +
+      '</a></article>';
+  }
+
+  /* Invitaciones verticales o piezas muy panorámicas se muestran completas
+     sobre el color de la marca; las fotos llenan el cuadro. */
+  function fitCover(img) {
+    var box = img.parentNode.getBoundingClientRect();
+    if (!img.naturalWidth || !box.width || !box.height) return;
+    var rel = (img.naturalWidth / img.naturalHeight) / (box.width / box.height);
+    img.classList.toggle('is-contain', rel < 0.8 || rel > 1.6);
+  }
+
+  function renderEvents() {
+    if (!evGrid) return;
+    var section = evGrid.closest('section');
+    if (!eventos.length) {
+      /* Sin datos no se muestra la sección ni su enlace */
+      if (section) section.hidden = true;
+      $$('a[href="#eventos"]').forEach(function (a) { a.parentNode.hidden = true; });
+      return;
+    }
+    evGrid.innerHTML = eventos.map(evCardHTML).join('');
+    $$('.ev__media > img', evGrid).forEach(function (img) {
+      var media = img.parentNode;
+      var k = +media.getAttribute('data-ev-media');
+      function done() { img.removeAttribute('data-loading'); fitCover(img); }
+      function fail() {
+        var x = evClient(eventos[k]);
+        img.remove();
+        media.insertAdjacentHTML('afterbegin', posterHTML(x.c, x.t));
+        wireLogos(media);
+      }
+      if (img.complete && img.naturalWidth) done();
+      else if (img.complete) fail();
+      else { img.addEventListener('load', done); img.addEventListener('error', fail); }
+    });
+    wireLogos(evGrid);
+    var fitTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(function () { $$('.ev__media > img:not([data-loading])', evGrid).forEach(fitCover); }, 150);
+    });
+    evGrid.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-event]');
+      if (!a) return;
+      e.preventDefault();
+      openEvent(+a.getAttribute('data-event'), { trigger: a, push: true });
+    });
+    observeReveals(evGrid);
+  }
+
+  /* Galería del evento (dialog). Mismo patrón que el caso de estudio. */
+  var evModal = $('[data-ev-modal]');
+  var evBody = $('[data-ev-body]');
+  var evCount = $('[data-ev-count]');
+  var evCurrent = -1;
+  var evTrigger = null;
+
+  function evHTML(e) {
+    var x = evClient(e), c = x.c;
+    var ph = evPhotos(e);
+    var meta = [e.tipo, fmtFecha(e.fecha)].filter(Boolean).join(' · ');
+    var links = '';
+    if (x.i > -1) links += '<button type="button" class="cs-link" data-ev-case="' + x.i + '">Ver caso de ' + esc(c.nombre) + icon('i-arrow') + '</button>';
+    (e.aliados || []).map(clientIdx).filter(function (i) { return i > -1 && i !== x.i; }).forEach(function (i) {
+      links += '<button type="button" class="cs-link" data-ev-case="' + i + '">Con ' + esc(clientes[i].nombre) + icon('i-arrow') + '</button>';
+    });
+
+    var h = '<header class="cs-hero">' + ast('cs-hero__ast') +
+      '<div class="cs-hero__inner">' +
+        logoTileHTML(c, x.t, 'cs-logo', c.nombre ? 'Logotipo de ' + c.nombre : '') +
+        (meta ? '<p class="cs-hero__meta">' + esc(meta) + '</p>' : '') +
+        '<h2 class="cs-hero__name ev-hero__name" id="ev-title" tabindex="-1">' + esc(e.titulo) + '</h2>' +
+        (e.resumen ? '<p class="cs-hero__summary">' + esc(e.resumen) + '</p>' : '') +
+        (e.lugar ? '<p class="ev-place">' + icon('i-pin') + '<span><span class="sr-only">Lugar: </span>' + esc(e.lugar) + '</span></p>' : '') +
+        (links ? '<div class="cs-hero__links">' + links + '</div>' : '') +
+      '</div></header>';
+
+    if (ph.length) {
+      h += '<section class="cs-section" aria-labelledby="ev-gal"><h3 id="ev-gal">' + ast() + 'Galería <span class="ev-gal__n">' + fotosLabel(ph.length) + '</span></h3>' +
+        '<div class="ev-gallery ev-gallery--n' + Math.min(ph.length, 3) + '" data-ev-gallery>' +
+        ph.map(function (p, n) {
+          var alt = p.alt || (e.titulo + ': ' + humanize(p.src).toLowerCase());
+          return '<figure><img src="' + esc(p.src) + '" alt="' + esc(alt) + '" loading="' + (n < 2 ? 'eager' : 'lazy') + '" decoding="async"></figure>';
+        }).join('') + '</div></section>';
+    } else {
+      h += '<div class="cs-cover">' + posterHTML(c, x.t) + '</div>' +
+        '<p class="ev-empty">Las fotos de este evento están en camino.</p>';
+    }
+
+    h += '<div class="cs-cta"><p>¿Tienes una apertura en puerta? Hablemos.</p>' +
+      '<a class="btn btn--yellow" href="' + esc(waLink('Hola ADN Creativo, vi el evento ' + e.titulo + ' y me gustaría platicar sobre uno para mi marca.')) + '" target="_blank" rel="noopener">' + icon('i-wa') + 'Escríbenos por WhatsApp</a></div>';
+    return h;
+  }
+
+  function evGalleryCount(gal) {
+    var n = gal.children.length;
+    gal.className = 'ev-gallery ev-gallery--n' + Math.min(n, 3);
+    var label = $('.ev-gal__n', evBody);
+    if (label) label.textContent = fotosLabel(n);
+  }
+
+  function renderEvent(k) {
+    evCurrent = (k + eventos.length) % eventos.length;
+    var e = eventos[evCurrent];
+    evModal.setAttribute('style', themeVars(evClient(e).t));
+    evBody.innerHTML = evHTML(e);
+    evBody.scrollTop = 0;
+    evCount.textContent = 'Evento ' + pad(evCurrent + 1) + ' / ' + pad(eventos.length);
+    var gal = $('[data-ev-gallery]', evBody);
+    if (gal) $$('img', gal).forEach(function (img) {
+      img.addEventListener('error', function () {
+        img.closest('figure').remove();
+        if (gal.children.length) return evGalleryCount(gal);
+        var x = evClient(eventos[evCurrent]);
+        gal.closest('.cs-section').outerHTML = '<div class="cs-cover">' + posterHTML(x.c, x.t) + '</div>' +
+          '<p class="ev-empty">Las fotos de este evento están en camino.</p>';
+        wireLogos(evBody);
+      });
+    });
+    wireLogos(evBody);
+  }
+
+  function openEvent(k, opts) {
+    opts = opts || {};
+    if (!evModal || !eventos[k]) return;
+    evTrigger = opts.trigger || evTrigger;
+    renderEvent(k);
+    if (opts.push) history.pushState({ evento: eventos[evCurrent].slug }, '', '#evento-' + eventos[evCurrent].slug);
+    if (!evModal.open) {
+      if (typeof evModal.showModal === 'function') evModal.showModal(); else evModal.setAttribute('open', '');
+      root.style.overflow = 'hidden';
+    }
+    $('[data-ev-close]', evModal).focus();
+  }
+
+  function finishEventClose(restoreFocus) {
+    if (!evModal.open) return;
+    var done = function () {
+      evModal.classList.remove('is-closing');
+      if (typeof evModal.close === 'function') evModal.close(); else evModal.removeAttribute('open');
+      if (!modal || !modal.open) root.style.overflow = '';
+      var target = restoreFocus === false ? null : (evTrigger && evTrigger.isConnected ? evTrigger : $('[data-event="' + evCurrent + '"]'));
+      if (target) target.focus({ preventScroll: true });
+    };
+    if (reduceMotion.matches) return done();
+    evModal.classList.add('is-closing');
+    setTimeout(done, 280);
+  }
+
+  function closeEvent() {
+    if (history.state && history.state.evento) history.back();
+    else {
+      finishEventClose();
+      if (/^#evento-/.test(location.hash)) {
+        history.replaceState(null, '', modal && modal.open ? '#caso-' + clientes[current].slug : '#eventos');
+      }
+    }
+  }
+
+  function evStep(dir) {
+    renderEvent(evCurrent + dir);
+    history.replaceState(history.state && history.state.evento ? { evento: eventos[evCurrent].slug } : null, '', '#evento-' + eventos[evCurrent].slug);
+    evTrigger = $('[data-event="' + evCurrent + '"]');
+  }
+
+  function eventFromHash() {
+    var m = location.hash.match(/^#evento-(.+)$/);
+    if (!m) return -1;
+    var slug = decodeURIComponent(m[1]);
+    for (var k = 0; k < eventos.length; k++) if (eventos[k].slug === slug) return k;
+    return -1;
+  }
+
+  if (evModal && eventos.length) {
+    $('[data-ev-close]', evModal).addEventListener('click', closeEvent);
+    $('[data-ev-prev]', evModal).addEventListener('click', function () { evStep(-1); });
+    $('[data-ev-next]', evModal).addEventListener('click', function () { evStep(1); });
+    if (eventos.length < 2) $$('[data-ev-prev], [data-ev-next]', evModal).forEach(function (b) { b.hidden = true; });
+    evModal.addEventListener('cancel', function (e) { e.preventDefault(); closeEvent(); });
+    evModal.addEventListener('click', function (e) {
+      if (e.target === evModal) return closeEvent();
+      var b = e.target.closest('[data-ev-case]');
+      if (!b) return;
+      var i = +b.getAttribute('data-ev-case');
+      /* Si el caso ya está abierto debajo, basta con cerrar el evento */
+      if (modal.open && current === i) return closeEvent();
+      if (history.state && history.state.evento) history.replaceState({ caso: clientes[i].slug }, '', '#caso-' + clientes[i].slug);
+      else history.pushState({ caso: clientes[i].slug }, '', '#caso-' + clientes[i].slug);
+      finishEventClose(false);
+      openCase(i, { trigger: $('[data-case="' + i + '"]') });
+    });
+    evModal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeEvent(); return; }
+      if (e.key === 'Tab') trapFocus(e, $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', evModal));
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && eventos.length > 1) evStep(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    window.addEventListener('popstate', function () {
+      var k = eventFromHash();
+      if (k > -1) openEvent(k, {});
+      else finishEventClose();
+    });
+    /* Desde el caso de estudio: lista de eventos del cliente */
+    if (mBody) mBody.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-open-event]');
+      if (!a) return;
+      e.preventDefault();
+      openEvent(+a.getAttribute('data-open-event'), { trigger: a, push: true });
     });
   }
 
   renderPortfolio();
+  renderEvents();
   var initial = slugFromHash();
   if (initial > -1) {
     lastTrigger = $('[data-case="' + initial + '"]');
     openCase(initial, {});
+  }
+  var initialEv = eventFromHash();
+  if (initialEv > -1) {
+    evTrigger = $('[data-event="' + initialEv + '"]');
+    openEvent(initialEv, {});
   }
 
   /* ── Formulario → WhatsApp ──────────────────────────────────────────── */

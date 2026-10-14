@@ -89,6 +89,7 @@
         <ul class="nav__list" id="menu">
           <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#eventos">Eventos</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#proceso">Proceso</a></li>
           <li><a href="#paquetes">Paquetes</a></li>
@@ -108,6 +109,7 @@
       <ul>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#portafolio">Portafolio</a></li>
+          <li><a href="#eventos">Eventos</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#proceso">Proceso</a></li>
         <li><a href="#paquetes">Paquetes</a></li>
@@ -221,6 +223,19 @@
         </div>
         <div class="work__grid" data-portfolio aria-live="polite"></div>
         <noscript><p class="work__noscript">Activa JavaScript para ver el portafolio, o escríbenos a <a href="mailto:hola@adncreativo.mx">hola@adncreativo.mx</a> y te lo mandamos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="section events" id="eventos" aria-labelledby="events-title">
+      <div class="wrap">
+        <div class="events__head">
+          <p class="eyebrow reveal"><svg aria-hidden="true"><use href="#ast"/></svg>Eventos e inauguraciones</p>
+          <h2 class="display events__title reveal" id="events-title">Aperturas que <span class="box">se recuerdan.</span></h2>
+          <p class="events__lead reveal">Diseñamos la invitación, ayudamos a organizar el día y lo contamos en redes. También armamos colaboraciones entre marcas vecinas para que se manden clientes entre sí. Abre cada evento para ver su galería.</p>
+        </div>
+        <div class="ev-grid" data-events></div>
+        <noscript><p class="events__noscript">Activa JavaScript para ver los eventos.</p></noscript>
       </div>
     </section>
 
@@ -494,6 +509,7 @@
           <ul>
             <li><a href="#nosotros">Nosotros</a></li>
             <li><a href="#portafolio">Portafolio</a></li>
+            <li><a href="#eventos">Eventos</a></li>
             <li><a href="#servicios">Servicios</a></li>
             <li><a href="#paquetes">Paquetes</a></li>
             <li><a href="#contacto">Contacto</a></li>
@@ -527,7 +543,21 @@
     <div class="case-modal__body" data-cm-body></div>
   </dialog>
 
+  <!-- Galería de evento -->
+  <dialog class="case-modal ev-modal" data-ev-modal aria-labelledby="ev-title">
+    <div class="case-modal__bar">
+      <p class="case-modal__count" data-ev-count></p>
+      <div class="case-modal__nav">
+        <button type="button" class="icon-btn" data-ev-prev aria-label="Evento anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="icon-btn" data-ev-next aria-label="Evento siguiente"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="icon-btn icon-btn--close" data-ev-close aria-label="Cerrar evento"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="case-modal__body" data-ev-body></div>
+  </dialog>
+
   <script src="js/clientes.js"></script>
+  <script src="js/eventos.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
