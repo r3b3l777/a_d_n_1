@@ -4,15 +4,6 @@ window.PRECIOS = {
   servicios: [
   {
     "categoria": "Redes sociales",
-    "servicio": "Redes Esencial",
-    "descripcion": "8 publicaciones al mes en 2 redes con diseño, copy y programación, respuesta a mensajes en horario laboral y reporte mensual",
-    "precio": 4900,
-    "unidad": "mes",
-    "desde": false,
-    "nota": "Más IVA."
-  },
-  {
-    "categoria": "Redes sociales",
     "servicio": "Redes Activa",
     "descripcion": "3 publicaciones por semana en Instagram y Facebook con diseño y copy, atención de mensajes, seguimiento de prospectos y reporte mensual",
     "precio": 5900,
@@ -60,7 +51,7 @@ window.PRECIOS = {
     "categoria": "Redes sociales",
     "servicio": "Edición de videos cortos",
     "descripcion": "4 reels o clips al mes editados para cada red con material de tus sesiones o el que tú nos compartas",
-    "precio": 3600,
+    "precio": 1200,
     "unidad": "mes",
     "desde": false,
     "nota": "No incluye grabación. Más IVA."
@@ -87,7 +78,7 @@ window.PRECIOS = {
     "categoria": "Meta Ads y publicidad",
     "servicio": "Campaña de temporada o lanzamiento",
     "descripcion": "Concepto, plan antes, durante y después, 6 piezas gráficas y configuración de anuncios",
-    "precio": 6500,
+    "precio": 4900,
     "unidad": "proyecto",
     "desde": true,
     "nota": "Presupuesto de pauta aparte. Más IVA."
@@ -96,7 +87,7 @@ window.PRECIOS = {
     "categoria": "Branding",
     "servicio": "Identidad esencial",
     "descripcion": "Logotipo con 2 propuestas, paleta de color, tipografías y versiones para redes",
-    "precio": 7900,
+    "precio": 6500,
     "unidad": "proyecto",
     "desde": false,
     "nota": "Incluye 2 rondas de ajustes. Más IVA."
@@ -105,7 +96,7 @@ window.PRECIOS = {
     "categoria": "Branding",
     "servicio": "Branding completo con manual",
     "descripcion": "Logotipo, paleta, tipografías, aplicaciones en papelería, redes y señalética básica, y manual de marca en PDF",
-    "precio": 15900,
+    "precio": 12900,
     "unidad": "proyecto",
     "desde": false,
     "nota": "Incluye 2 rondas de ajustes. Más IVA."
@@ -121,21 +112,30 @@ window.PRECIOS = {
   },
   {
     "categoria": "Sitios web y landing pages",
-    "servicio": "Landing page",
-    "descripcion": "1 página adaptada a celular con botón de WhatsApp, formulario, SEO básico y medición de visitas",
-    "precio": 9900,
     "unidad": "proyecto",
     "desde": false,
-    "nota": "Dominio y hosting aparte. Más IVA."
+    "nota": "Hosting, dominio y licencias aparte. Más IVA.",
+    "servicio": "Página web Starter",
+    "descripcion": "Landing page de hasta 5 secciones adaptada a celular, botón de WhatsApp, formulario de contacto, SEO técnico básico y 1 ronda de ajustes",
+    "precio": 6500
   },
   {
     "categoria": "Sitios web y landing pages",
-    "servicio": "Sitio web",
-    "descripcion": "Hasta 5 secciones adaptadas a celular, SEO básico, formulario, WhatsApp y medición de visitas",
-    "precio": 18900,
     "unidad": "proyecto",
-    "desde": true,
-    "nota": "Dominio y hosting aparte. Reservas en línea y tienda se cotizan aparte. Más IVA."
+    "desde": false,
+    "nota": "Hosting, dominio y licencias aparte. Más IVA.",
+    "servicio": "Página web Business",
+    "descripcion": "Diseño personalizado de hasta 8 secciones, animaciones ligeras, formularios avanzados, WhatsApp, Meta Pixel, Google Analytics, SEO básico y 2 rondas de ajustes",
+    "precio": 10500
+  },
+  {
+    "categoria": "Sitios web y landing pages",
+    "unidad": "proyecto",
+    "desde": false,
+    "nota": "Hosting, dominio y licencias aparte. Más IVA.",
+    "servicio": "Página web Premium",
+    "descripcion": "Diseño UX/UI personalizado de hasta 10 secciones, animaciones avanzadas, integración con agenda, correo o reservas, respuestas automáticas a prospectos, seguimiento de conversiones, optimización de velocidad y 3 rondas de ajustes",
+    "precio": 16500
   },
   {
     "categoria": "Sitios web y landing pages",
@@ -145,15 +145,6 @@ window.PRECIOS = {
     "unidad": "mes",
     "desde": false,
     "nota": "Más IVA."
-  },
-  {
-    "categoria": "CRM y seguimiento",
-    "servicio": "Implementación de CRM",
-    "descripcion": "Configuración del embudo de ventas, etiquetas, respuestas rápidas para WhatsApp y capacitación de 1 hora",
-    "precio": 6500,
-    "unidad": "proyecto",
-    "desde": true,
-    "nota": "Licencia del CRM aparte. Más IVA."
   },
   {
     "categoria": "Digitalización",
@@ -195,7 +186,7 @@ window.PRECIOS = {
     "categoria": "Eventos y colaboraciones",
     "servicio": "Coordinación de evento",
     "descripcion": "Logística, cronograma, selección de proveedores e invitación digital para tu inauguración o lanzamiento",
-    "precio": 8900,
+    "precio": 6900,
     "unidad": "evento",
     "desde": true,
     "nota": "Cobertura de foto y video y costos de proveedores aparte. Más IVA."
@@ -212,20 +203,11 @@ window.PRECIOS = {
   {
     "categoria": "Fotografía",
     "servicio": "Sesión de fotografía",
-    "descripcion": "Hasta 2 horas en tu negocio, 25 fotos editadas de producto, espacio, equipo o servicio",
-    "precio": 3500,
+    "descripcion": "Hasta 3 horas en tu negocio, 35 fotos editadas de producto, espacio, equipo o servicio",
+    "precio": 4200,
     "unidad": "sesión",
     "desde": false,
     "nota": "Dentro del Valle de Toluca. Más IVA."
-  },
-  {
-    "categoria": "Fotografía",
-    "servicio": "Fotografía de producto",
-    "descripcion": "Hasta 15 productos con fondo neutro y retoque, listos para redes, web o catálogo",
-    "precio": 3900,
-    "unidad": "sesión",
-    "desde": true,
-    "nota": "Más IVA."
   },
   {
     "categoria": "Video",
@@ -239,20 +221,20 @@ window.PRECIOS = {
   {
     "categoria": "Video",
     "servicio": "Reel producido",
-    "descripcion": "Guion, grabación y edición de 1 video vertical de hasta 60 segundos",
-    "precio": 2900,
+    "descripcion": "Guion y edición de 1 video vertical de hasta 60 segundos con el material que tú nos compartas",
+    "precio": 400,
     "unidad": "pieza",
     "desde": false,
-    "nota": "Más IVA."
+    "nota": "No incluye grabación. Más IVA."
   },
   {
     "categoria": "Video",
-    "servicio": "Video de marca",
-    "descripcion": "Video de 1 a 2 minutos con guion, 1 jornada de grabación, música con licencia y edición",
-    "precio": 12900,
-    "unidad": "proyecto",
+    "servicio": "Video para YouTube",
+    "descripcion": "1 video horizontal de 4 a 6 minutos con guion, grabación, edición, miniatura y título y descripción optimizados para YouTube",
+    "precio": 5500,
+    "unidad": "pieza",
     "desde": true,
-    "nota": "Más IVA."
+    "nota": "No incluye community management del canal. Grabación dentro del Valle de Toluca. Más IVA."
   },
   {
     "categoria": "Drone",
@@ -295,13 +277,10 @@ window.PRECIOS = {
   {
     "paquete": "Bronze",
     "precio": 10000,
-    "por_separado": 20600,
-    "ahorro": 10600,
-    "ahorro_porcentaje": 51,
-    "compromiso_meses": 3,
-    "precio_3_meses": 30000,
-    "por_separado_3_meses": 61800,
-    "ahorro_3_meses": 31800,
+    "por_separado": 22000,
+    "ahorro": 12000,
+    "ahorro_porcentaje": 55,
+    "compromiso_meses": 6,
     "incluye": [
       {
         "servicio": "Redes Activa: 3 publicaciones por semana en Instagram y Facebook, atención de mensajes, seguimiento de prospectos y reporte mensual",
@@ -319,27 +298,34 @@ window.PRECIOS = {
         "servicio": "Sesión de fotografía cada 15 días",
         "cantidad": 2,
         "unidad": "sesión",
-        "precio_separado": 7000
+        "precio_separado": 8400
       },
       {
         "servicio": "Cobertura de 1 evento al mes en foto y video",
         "cantidad": 1,
         "unidad": "evento",
         "precio_separado": 5500
+      },
+      {
+        "servicio": "Ejecutivo de cuenta asignado",
+        "cantidad": 1,
+        "unidad": "mes",
+        "precio_separado": null,
+        "nota": "No se vende por separado"
       }
     ],
-    "nota": "Cifras mensuales en pesos mexicanos, más IVA. Precios por separado tomados de nuestra lista de servicios."
+    "nota": "Cifras mensuales en pesos mexicanos, más IVA. Precios por separado tomados de nuestra lista de servicios.",
+    "precio_6_meses": 60000,
+    "por_separado_6_meses": 132000,
+    "ahorro_6_meses": 72000
   },
   {
     "paquete": "Silver",
     "precio": 15000,
-    "por_separado": 29800,
-    "ahorro": 14800,
-    "ahorro_porcentaje": 50,
-    "compromiso_meses": 3,
-    "precio_3_meses": 45000,
-    "por_separado_3_meses": 89400,
-    "ahorro_3_meses": 44400,
+    "por_separado": 28800,
+    "ahorro": 13800,
+    "ahorro_porcentaje": 48,
+    "compromiso_meses": 6,
     "incluye": [
       {
         "servicio": "Redes Constante: 3 publicaciones por semana en Instagram, Facebook y TikTok, atención de mensajes, seguimiento de prospectos y reporte mensual",
@@ -357,13 +343,13 @@ window.PRECIOS = {
         "servicio": "Sesión de fotografía cada 15 días",
         "cantidad": 2,
         "unidad": "sesión",
-        "precio_separado": 7000
+        "precio_separado": 8400
       },
       {
         "servicio": "4 reels o videos cortos al mes",
         "cantidad": 1,
         "unidad": "mes",
-        "precio_separado": 3600
+        "precio_separado": 1200
       },
       {
         "servicio": "Cobertura de 1 evento al mes en foto y video",
@@ -376,20 +362,27 @@ window.PRECIOS = {
         "cantidad": 1,
         "unidad": "mes",
         "precio_separado": 3900
+      },
+      {
+        "servicio": "Ejecutivo de cuenta asignado",
+        "cantidad": 1,
+        "unidad": "mes",
+        "precio_separado": null,
+        "nota": "No se vende por separado"
       }
     ],
-    "nota": "Cifras mensuales en pesos mexicanos, más IVA. Presupuesto de pauta aparte. Precios por separado tomados de nuestra lista de servicios."
+    "nota": "Cifras mensuales en pesos mexicanos, más IVA. Presupuesto de pauta aparte. Precios por separado tomados de nuestra lista de servicios.",
+    "precio_6_meses": 90000,
+    "por_separado_6_meses": 172800,
+    "ahorro_6_meses": 82800
   },
   {
     "paquete": "Gold",
     "precio": 30000,
-    "por_separado": 50800,
-    "ahorro": 20800,
-    "ahorro_porcentaje": 41,
-    "compromiso_meses": 3,
-    "precio_3_meses": 90000,
-    "por_separado_3_meses": 177700,
-    "ahorro_3_meses": 87700,
+    "por_separado": 61800,
+    "ahorro": 31800,
+    "ahorro_porcentaje": 51,
+    "compromiso_meses": 6,
     "incluye": [
       {
         "servicio": "Redes Intensivo: 5 publicaciones por semana en Instagram, Facebook y TikTok, atención de mensajes, seguimiento de prospectos y reporte mensual",
@@ -428,18 +421,10 @@ window.PRECIOS = {
         "precio_separado": 5000
       },
       {
-        "servicio": "Landing page",
-        "cantidad": 1,
-        "unidad": "proyecto",
-        "precio_separado": 9900,
-        "pago_unico": true
-      },
-      {
-        "servicio": "Implementación de CRM",
-        "cantidad": 1,
-        "unidad": "proyecto",
-        "precio_separado": 6500,
-        "pago_unico": true
+        "servicio": "2 videos para YouTube de 4 a 6 minutos al mes",
+        "cantidad": 2,
+        "unidad": "pieza",
+        "precio_separado": 11000
       },
       {
         "servicio": "Estudio de mercado inicial",
@@ -456,7 +441,10 @@ window.PRECIOS = {
         "nota": "No se vende por separado"
       }
     ],
-    "nota": "Cifras en pesos mexicanos, más IVA. El ahorro mensual solo suma los servicios recurrentes; la landing page, el CRM y el estudio de mercado se suman una vez en el total de 3 meses. Presupuesto de pauta y licencia del CRM aparte."
+    "nota": "Cifras en pesos mexicanos, más IVA. El ahorro mensual solo suma los servicios recurrentes; el estudio de mercado se suma una vez en el total de 6 meses. Presupuesto de pauta aparte.",
+    "precio_6_meses": 180000,
+    "por_separado_6_meses": 379700,
+    "ahorro_6_meses": 199700
   }
 ],
   paquetes: [
@@ -471,9 +459,10 @@ window.PRECIOS = {
       "1 sesión de fotografía cada 15 días",
       "Cobertura de 1 evento al mes en foto y video",
       "Atención de mensajes y seguimiento de prospectos",
-      "Reporte mensual de resultados"
+      "Reporte mensual de resultados",
+      "Ejecutivo de cuenta asignado"
     ],
-    "nota": "Precio mensual en pesos mexicanos, más IVA. Compromiso mínimo de 3 meses."
+    "nota": "Precio mensual en pesos mexicanos, más IVA. Contrato de 6 meses."
   },
   {
     "paquete": "Silver",
@@ -487,9 +476,10 @@ window.PRECIOS = {
       "Cobertura de 1 evento al mes en foto y video",
       "Campañas en Meta Ads con segmentación local",
       "Community management completo: mensajes, comentarios y seguimiento de prospectos",
-      "Reporte mensual con análisis y recomendaciones"
+      "Reporte mensual con análisis y recomendaciones",
+      "Ejecutivo de cuenta asignado"
     ],
-    "nota": "Precio mensual en pesos mexicanos, más IVA. Compromiso mínimo de 3 meses. Presupuesto de pauta aparte."
+    "nota": "Precio mensual en pesos mexicanos, más IVA. Contrato de 6 meses. Presupuesto de pauta aparte."
   },
   {
     "paquete": "Gold",
@@ -502,13 +492,12 @@ window.PRECIOS = {
       "Cobertura de 1 evento al mes en foto y video",
       "Campañas en Meta Ads y Google Ads",
       "2 piezas al mes con inteligencia artificial o animación",
+      "2 videos para YouTube de 4 a 6 minutos al mes (sin community management en YouTube)",
       "Community management completo: mensajes, comentarios y seguimiento de prospectos",
-      "Landing page incluida",
-      "Configuración de CRM para tus prospectos",
       "Estudio de mercado al iniciar",
       "Ejecutivo de cuenta asignado y reunión mensual de resultados"
     ],
-    "nota": "Precio mensual en pesos mexicanos, más IVA. Compromiso mínimo de 3 meses. Presupuesto de pauta y licencia del CRM aparte."
+    "nota": "Precio mensual en pesos mexicanos, más IVA. Contrato de 6 meses. Presupuesto de pauta aparte."
   }
 ]
 };
